@@ -1,0 +1,578 @@
+/* dashboard_style.css */
+
+/* --- CSS Variables for Theming --- */
+:root {
+    --primary-color: #2563eb; /* Blue-600 from Tailwind as an example */
+    --primary-hover-color: #1d4ed8; /* Blue-700 */
+    --secondary-color: #4b5563; /* Gray-600 */
+    --accent-color: #8b5cf6; /* Purple-500 */
+    --accent-hover-color: #7c3aed; /* Purple-600 */
+
+    --success-color: #16a34a; /* Green-600 */
+    --error-color: #dc2626;   /* Red-600 */
+    --warning-color: #f59e0b; /* Amber-500 */
+    --info-color: #0ea5e9;    /* Sky-500 */
+
+    --text-primary: #1f2937;    /* Gray-800 */
+    --text-secondary: #4b5563;  /* Gray-600 */
+    --text-muted: #6b7280;      /* Gray-500 */
+    --border-color: #e5e7eb;    /* Gray-200 */
+    --background-light: #f9fafb;/* Gray-50 */
+    --background-white: #ffffff;
+
+    --body-font: 'Inter', sans-serif; /* Example: Using Inter font */
+    --heading-font: 'Inter', sans-serif;
+
+    --modal-max-height: 90vh;
+    --modal-header-padding: 1rem 1.5rem;
+    --modal-body-padding: 1.5rem;
+    --modal-footer-padding: 1rem 1.5rem;
+}
+
+/* --- Base & Body --- */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--body-font); /* Apply base font */
+    color: var(--text-primary);
+    /* Tailwind handles bg-gray-100, font-sans, etc. in index.php */
+}
+
+main.flex-grow {
+    flex-grow: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font);
+    color: var(--text-primary);
+}
+
+
+/* --- General Purpose --- */
+.hidden {
+    display: none !important; /* Ensure our hidden utility takes precedence if needed */
+}
+
+/* --- Header & Footer --- */
+/* Tailwind classes mostly cover these. Specifics can be added if a global style is preferred over utility classes. */
+/* Example:
+header {
+    background-color: var(--background-white);
+    border-bottom: 1px solid var(--border-color);
+}
+footer {
+    background-color: var(--background-white);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+*/
+
+/* --- Modals --- */
+#entityModalContent, #managePmtasModalContent, #confirmationModalContent, #userManagementModalContent, #editUserModalContent {
+    max-height: var(--modal-max-height);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: var(--modal-header-padding);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.125rem; /* text-lg */
+    font-weight: 600; /* font-semibold */
+    color: var(--text-primary);
+    flex-shrink: 0;
+}
+
+.modal-header .closeModalBtn {
+    font-size: 1.5rem; /* text-2xl */
+    line-height: 1;
+    padding: 0.25rem; /* p-1 */
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+.modal-header .closeModalBtn:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: var(--modal-body-padding);
+    color: var(--text-secondary);
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 100px;
+}
+
+.modal-body-fixed-top {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+    background-color: var(--background-light);
+}
+
+.modal-body-scrollable {
+    padding: 1rem 1.5rem;
+    color: var(--text-secondary);
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 150px;
+}
+
+.modal-footer {
+    padding: var(--modal-footer-padding);
+    border-top: 1px solid var(--border-color);
+    background-color: var(--background-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem; /* space-x-3 equivalent */
+    flex-shrink: 0;
+}
+
+/* Enhanced Button Focus State - works with Tailwind focus utility classes */
+button:focus-visible, [type='button']:focus-visible, [type='reset']:focus-visible, [type='submit']:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2); /* Example focus ring, adjust color to match --primary-color */
+}
+/* Ensure Tailwind's focus:outline-none takes precedence if used to remove default outline */
+button.focus\:outline-none:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* --- Message Box (Toast Notifications) --- */
+#messageBox.bg-success { background-color: var(--success-color); }
+#messageBox.bg-error { background-color: var(--error-color); }
+#messageBox.bg-info { background-color: var(--info-color); }
+/* Consider adding a warning type if needed */
+/* #messageBox.bg-warning { background-color: var(--warning-color); } */
+
+/* --- PMTA Display Area --- */
+.iframe-placeholder,
+.iframe-container-wrapper {
+    border: 1px solid var(--border-color); 
+    border-radius: 0.5rem;     
+    background-color: var(--background-white); 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease-in-out;
+    overflow: hidden; 
+}
+.iframe-placeholder:hover,
+.iframe-container-wrapper:hover {
+     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+}
+.iframe-title, .placeholder-title {
+    background-color: var(--background-light); 
+    padding: 0.75rem 1rem;    
+    font-size: 0.875rem;       
+    font-weight: 600;          
+    color: var(--text-primary);           
+    border-bottom: 1px solid var(--border-color); 
+    margin: 0;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+.iframe-title a, .placeholder-title a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+.iframe-title a:hover, .placeholder-title a:hover {
+    color: var(--primary-color); 
+}
+.iframe-content, .placeholder-content {
+    width: 100%;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+.iframe-element {
+    width: 100%;
+    height: 450px; 
+    border: none;
+    display: block;
+}
+.placeholder-content .load-iframe-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+.iframe-error-message {
+    color: var(--error-color); 
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.875rem;
+}
+
+/* --- Pagination --- */
+#pmtaPaginationContainer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+#pmtaPaginationContainer button.active-page { /* Tailwind classes !bg-blue-600 !text-white !border-blue-600 applied in JS */
+    /* You can add additional non-Tailwind styles here if needed */
+}
+
+
+/* --- Table row selection highlight (Entities Table) --- */
+#entitiesTableBody tr.selected-row {
+    background-color: #dbeafe; /* Tailwind's blue-100 */
+    font-weight: 600;
+}
+#entitiesTableBody tr.selected-row td {
+     color: #1e40af; /* Tailwind's blue-800 */
+}
+#entitiesTableBody tr:hover:not(.selected-row) {
+    background-color: var(--background-light); /* Example hover for non-selected rows */
+}
+
+
+/* --- Status Indicators --- */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.status-online { background-color: var(--success-color); }
+.status-offline { background-color: var(--error-color); }
+.status-warning { background-color: var(--warning-color); }
+.status-unknown { background-color: var(--text-muted); }
+
+
+/* --- Custom scrollbar (already present, good!) --- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Lighter than current background-light */
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c7c7c7; /* A bit darker gray for thumb */
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #a3a3a3; /* Darken on hover */
+}
+
+/* --- Spinner (already present, good!) --- */
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border-left-color: var(--primary-color); /* Use theme color */
+    animation: spin 1s ease infinite;
+    margin: 0 auto; 
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Utility Classes (Optional additions) --- */
+.text-primary-color { color: var(--primary-color); }
+.bg-primary-color { background-color: var(--primary-color); }
+/* Add more as needed */
+/* dashboard_style.css */
+
+/* --- CSS Variables for Theming --- */
+:root {
+    --primary-color: #2563eb; /* Blue-600 from Tailwind as an example */
+    --primary-hover-color: #1d4ed8; /* Blue-700 */
+    --secondary-color: #4b5563; /* Gray-600 */
+    --accent-color: #8b5cf6; /* Purple-500 */
+    --accent-hover-color: #7c3aed; /* Purple-600 */
+
+    --success-color: #16a34a; /* Green-600 */
+    --error-color: #dc2626;   /* Red-600 */
+    --warning-color: #f59e0b; /* Amber-500 */
+    --info-color: #0ea5e9;    /* Sky-500 */
+
+    --text-primary: #1f2937;    /* Gray-800 */
+    --text-secondary: #4b5563;  /* Gray-600 */
+    --text-muted: #6b7280;      /* Gray-500 */
+    --border-color: #e5e7eb;    /* Gray-200 */
+    --background-light: #f9fafb;/* Gray-50 */
+    --background-white: #ffffff;
+
+    --body-font: 'Inter', sans-serif; /* Example: Using Inter font */
+    --heading-font: 'Inter', sans-serif;
+
+    --modal-max-height: 90vh;
+    --modal-header-padding: 1rem 1.5rem;
+    --modal-body-padding: 1.5rem;
+    --modal-footer-padding: 1rem 1.5rem;
+}
+
+/* --- Base & Body --- */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: var(--body-font); /* Apply base font */
+    color: var(--text-primary);
+    /* Tailwind handles bg-gray-100, font-sans, etc. in index.php */
+}
+
+main.flex-grow {
+    flex-grow: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font);
+    color: var(--text-primary);
+}
+
+
+/* --- General Purpose --- */
+.hidden {
+    display: none !important; /* Ensure our hidden utility takes precedence if needed */
+}
+
+/* --- Header & Footer --- */
+/* Tailwind classes mostly cover these. Specifics can be added if a global style is preferred over utility classes. */
+/* Example:
+header {
+    background-color: var(--background-white);
+    border-bottom: 1px solid var(--border-color);
+}
+footer {
+    background-color: var(--background-white);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+*/
+
+/* --- Modals --- */
+#entityModalContent, #managePmtasModalContent, #confirmationModalContent, #userManagementModalContent, #editUserModalContent {
+    max-height: var(--modal-max-height);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    padding: var(--modal-header-padding);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1.125rem; /* text-lg */
+    font-weight: 600; /* font-semibold */
+    color: var(--text-primary);
+    flex-shrink: 0;
+}
+
+.modal-header .closeModalBtn {
+    font-size: 1.5rem; /* text-2xl */
+    line-height: 1;
+    padding: 0.25rem; /* p-1 */
+    color: var(--text-muted);
+    transition: color 0.2s ease;
+}
+.modal-header .closeModalBtn:hover {
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: var(--modal-body-padding);
+    color: var(--text-secondary);
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 100px;
+}
+
+.modal-body-fixed-top {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+    background-color: var(--background-light);
+}
+
+.modal-body-scrollable {
+    padding: 1rem 1.5rem;
+    color: var(--text-secondary);
+    overflow-y: auto;
+    flex-grow: 1;
+    min-height: 150px;
+}
+
+.modal-footer {
+    padding: var(--modal-footer-padding);
+    border-top: 1px solid var(--border-color);
+    background-color: var(--background-light);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem; /* space-x-3 equivalent */
+    flex-shrink: 0;
+}
+
+/* Enhanced Button Focus State - works with Tailwind focus utility classes */
+button:focus-visible, [type='button']:focus-visible, [type='reset']:focus-visible, [type='submit']:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2); /* Example focus ring, adjust color to match --primary-color */
+}
+/* Ensure Tailwind's focus:outline-none takes precedence if used to remove default outline */
+button.focus\:outline-none:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* --- Message Box (Toast Notifications) --- */
+#messageBox.bg-success { background-color: var(--success-color); }
+#messageBox.bg-error { background-color: var(--error-color); }
+#messageBox.bg-info { background-color: var(--info-color); }
+/* Consider adding a warning type if needed */
+/* #messageBox.bg-warning { background-color: var(--warning-color); } */
+
+/* --- PMTA Display Area --- */
+.iframe-placeholder,
+.iframe-container-wrapper {
+    border: 1px solid var(--border-color); 
+    border-radius: 0.5rem;     
+    background-color: var(--background-white); 
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s ease-in-out;
+    overflow: hidden; 
+}
+.iframe-placeholder:hover,
+.iframe-container-wrapper:hover {
+     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+}
+.iframe-title, .placeholder-title {
+    background-color: var(--background-light); 
+    padding: 0.75rem 1rem;    
+    font-size: 0.875rem;       
+    font-weight: 600;          
+    color: var(--text-primary);           
+    border-bottom: 1px solid var(--border-color); 
+    margin: 0;
+    text-align: center;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+.iframe-title a, .placeholder-title a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+.iframe-title a:hover, .placeholder-title a:hover {
+    color: var(--primary-color); 
+}
+.iframe-content, .placeholder-content {
+    width: 100%;
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+.iframe-element {
+    width: 100%;
+    height: 450px; 
+    border: none;
+    display: block;
+}
+.placeholder-content .load-iframe-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+.iframe-error-message {
+    color: var(--error-color); 
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.875rem;
+}
+
+/* --- Pagination --- */
+#pmtaPaginationContainer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+#pmtaPaginationContainer button.active-page { /* Tailwind classes !bg-blue-600 !text-white !border-blue-600 applied in JS */
+    /* You can add additional non-Tailwind styles here if needed */
+}
+
+
+/* --- Table row selection highlight (Entities Table) --- */
+#entitiesTableBody tr.selected-row {
+    background-color: #dbeafe; /* Tailwind's blue-100 */
+    font-weight: 600;
+}
+#entitiesTableBody tr.selected-row td {
+     color: #1e40af; /* Tailwind's blue-800 */
+}
+#entitiesTableBody tr:hover:not(.selected-row) {
+    background-color: var(--background-light); /* Example hover for non-selected rows */
+}
+
+
+/* --- Status Indicators --- */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.status-online { background-color: var(--success-color); }
+.status-offline { background-color: var(--error-color); }
+.status-warning { background-color: var(--warning-color); }
+.status-unknown { background-color: var(--text-muted); }
+
+
+/* --- Custom scrollbar (already present, good!) --- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Lighter than current background-light */
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c7c7c7; /* A bit darker gray for thumb */
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #a3a3a3; /* Darken on hover */
+}
+
+/* --- Spinner (already present, good!) --- */
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border-left-color: var(--primary-color); /* Use theme color */
+    animation: spin 1s ease infinite;
+    margin: 0 auto; 
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- Utility Classes (Optional additions) --- */
+.text-primary-color { color: var(--primary-color); }
+.bg-primary-color { background-color: var(--primary-color); }
+/* Add more as needed */
